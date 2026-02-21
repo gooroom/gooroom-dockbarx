@@ -1,5 +1,60 @@
 #!/usr/bin/make -f
 # -*- makefile -*-
 
+DESTDIR = debian/tmp
+PY3_SITEDIR = usr/lib/python3/dist-packages
+
 %:
-	dh $@ --with python3 --buildsystem=pybuild
+	dh $@ --with python3 --buildsystem=none
+
+override_dh_auto_build:
+	# Build translations
+	for po in po/*.po; do \
+		lang=$$(basename "$$po" .po); \
+		mkdir -p build/locale/$$lang/LC_MESSAGES; \
+		msgfmt "$$po" -o "build/locale/$$lang/LC_MESSAGES/dockbarx.mo"; \
+	done
+	for po in po-themes/*.po; do \
+		lang=$$(basename "$$po" .po); \
+		mkdir -p build/locale/$$lang/LC_MESSAGES; \
+		msgfmt "$$po" -o "build/locale/$$lang/LC_MESSAGES/dockbarx-themes.mo"; \
+	done
+
+override_dh_auto_install:
+	# Install Python package
+	mkdir -p $(DESTDIR)/$(PY3_SITEDIR)/dockbarx
+	cp -a dockbarx/*.py $(DESTDIR)/$(PY3_SITEDIR)/dockbarx/
+	# Install binaries
+	mkdir -p $(DESTDIR)/usr/bin
+	install -m 755 dockbarx_factory $(DESTDIR)/usr/bin/
+	install -m 755 dbx_preference $(DESTDIR)/usr/bin/
+	install -m 755 dockx $(DESTDIR)/usr/bin/
+	# Install data files
+	mkdir -p $(DESTDIR)/usr/lib/bonobo/servers
+	cp GNOME_DockBarXApplet.server $(DESTDIR)/usr/lib/bonobo/servers/
+	mkdir -p $(DESTDIR)/usr/share/applications
+	cp dbx_preference.desktop $(DESTDIR)/usr/share/applications/
+	cp DockX.desktop $(DESTDIR)/usr/share/applications/
+	mkdir -p $(DESTDIR)/etc/xdg/autostart
+	cp zeitgeist-daemon.desktop $(DESTDIR)/etc/xdg/autostart/
+	mkdir -p $(DESTDIR)/usr/share/glib-2.0/schemas
+	cp org.dockbarx.gschema.xml $(DESTDIR)/usr/share/glib-2.0/schemas/
+	# Install translations
+	for lang in build/locale/*/; do \
+		langname=$$(basename "$$lang"); \
+		mkdir -p $(DESTDIR)/usr/share/locale/$$langname/LC_MESSAGES; \
+		cp -a "$$lang"/LC_MESSAGES/*.mo $(DESTDIR)/usr/share/locale/$$langname/LC_MESSAGES/ 2>/dev/null || true; \
+	done
+	# Install themes (including subdirectories)
+	cd themes && find . -type f -o -type d | while read f; do \
+		if [ -d "$$f" ]; then \
+			mkdir -p $(CURDIR)/$(DESTDIR)/usr/share/dockbarx/themes/$$f; \
+		else \
+			cp -a "$$f" $(CURDIR)/$(DESTDIR)/usr/share/dockbarx/themes/$$f; \
+		fi; \
+	done
+	# Install icons
+	cd icons && find . -name '*.png' -exec install -Dm644 {} $(CURDIR)/$(DESTDIR)/usr/share/icons/{} \;
+
+override_dh_auto_clean:
+	rm -rf build *.egg-info
