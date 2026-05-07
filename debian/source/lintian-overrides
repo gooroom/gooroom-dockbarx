@@ -1,0 +1,4 @@
+gooroom-dockbarx source: no-nmu-in-changelog
+gooroom-dockbarx source: source-nmu-has-incorrect-version-number
+gooroom-dockbarx source: latest-debian-changelog-entry-without-new-date
+gooroom-dockbarx source: unknown-field Original-Maintainer
