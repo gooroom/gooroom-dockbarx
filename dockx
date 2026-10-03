@@ -1334,8 +1334,8 @@ class DockX(CairoDockX):
         
     # FIXME by jeong: change path
     def __menu_preferences_selected(self, *args):
-        os.spawnlp(os.P_NOWAIT,"/home/user/dev/dockbar/new_py_gtk/dockbarx-0.92+grm1u3/dbx_preference",
-                   "/home/user/dev/dockbar/new_py_gtk/dockbarx-0.92+grm1u3/dbx_preference")
+        os.spawnl(os.P_NOWAIT, "/usr/bin/dbx_preference",
+                  "/usr/bin/dbx_preference")
         #os.spawnlp(os.P_NOWAIT, "/usr/bin/pyg_dbx_preference",
         #                                            "/usr/bin/pyg_dbx_preference")
             
