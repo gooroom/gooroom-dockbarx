@@ -29,6 +29,7 @@ from gi.repository import GLib
 
 import sys
 import os
+import shutil
 import stat
 import dbus
 from . import cairowidgets
@@ -1377,7 +1378,10 @@ class DockBar():
                 logger.warning("Error: file %s doesn't exist."%path)
             new_path = os.path.join(launcher_dir, os.path.basename(path))
             if new_path != path:
-                os.system("cp %s %s"%(path, new_path))
+                try:
+                    shutil.copy(path, new_path)
+                except OSError as e:
+                    logger.warning("Error: could not copy %s: %s"%(path, e))
         else:
             new_path = os.path.join(launcher_dir, "%s.desktop"%identifier)
         programs = ("gnome-desktop-item-edit",
