@@ -1,3 +1,9 @@
+gooroom-dockbarx (5.1.0+grm5u1) gooroom-5.0; urgency=medium
+
+  * [#1434] Run preferences from /usr/bin and copy launchers without a shell.
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Sat, 03 Oct 2026 18:40:36 +0900
+
 gooroom-dockbarx (5.0.0+grm5u1) gooroom-5.0; urgency=medium
 
   * local package: Release for gooroom-5.0
