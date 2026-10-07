@@ -1,3 +1,9 @@
+gooroom-dockbarx (5.2.0+grm5u1) gooroom-5.0; urgency=medium
+
+  * [#1478] Show running programs in the panel taskbar again on Gooroom 5.0.
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Wed, 07 Oct 2026 12:35:11 +0900
+
 gooroom-dockbarx (5.1.0+grm5u1) gooroom-5.0; urgency=medium
 
   * [#1434] Run preferences from /usr/bin and copy launchers without a shell.
